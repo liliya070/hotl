@@ -1,0 +1,53 @@
+<!-- hotel/templates/hotel/services_list.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Отель сервис</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .service-card {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px;
+            width: 300px;
+            display: inline-block;
+            vertical-align: top;
+        }
+        .guest-note {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .nav {
+            margin-bottom: 20px;
+        }
+        .nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        {% if user.is_authenticated %}
+            <span>Hello, {{ user.username }} ({{ user.profile.role }})!</span>
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <span class="guest-note">You're viewing as a guest. <a href="{% url 'login' %}">Sign in</a></span>
+        {% endif %}
+    </div>
+
+    <h2>Our Services</h2>
+    {% if services %}
+        {% for service in services %}
+            <div class="service-card">
+                <h3>{{ service.name }}</h3>
+                <p>{{ service.description|default:"No description" }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No services available.</p>
+    {% endif %}
+</body>
+</html>
